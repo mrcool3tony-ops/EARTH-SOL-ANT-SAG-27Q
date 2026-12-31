@@ -15,7 +15,7 @@ def run_127q_eagle_benchmark():
     qc.measure_all()
 
     # 2. Execute on Qiskit Aer Matrix Product State (MPS) simulator
-    backend = AerSimulator(method="matrix_product_state")
+    backend = AerSimulator(method="matrix_product_state", n_qubits=127)
     transpiled_qc = transpile(qc, backend=backend, optimization_level=3)
     job = backend.run(transpiled_qc, shots=1024)
     result = job.result()
